@@ -1,0 +1,29 @@
+name: Tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: pip install -r requirements-lock.txt
+      - name: Committed dashboard matches its source
+        working-directory: python/dashboard
+        run: npm ci && npm run build && git diff --exit-code -- dist
+        shell: bash
+      - run: python -m unittest -v

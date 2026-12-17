@@ -1,0 +1,2386 @@
+<?xml version='1.0' encoding='utf-8'?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP22 Patch 3" creationDateTime="2026-09-28T15:52:58.7206347" />
+  <contentHeader name="Ferntechnik-FBD.project" modificationDateTime="2026-09-28T14:56:28.0075702">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="PLC_PRG" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="xRemoteEnabled">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml:xhtml> Simulated station inputs. These do not represent real hardware.</xhtml:xhtml>
+              </documentation>
+            </variable>
+            <variable name="xHighLoad">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="xMainsAvailable">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="xBatteryLow">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="xOpenCommand">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml:xhtml> Command interface: set direction, then increment command number.</xhtml:xhtml>
+              </documentation>
+            </variable>
+            <variable name="xCloseCommand">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="udiCommandNumber">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="xBreakerClosed">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+              <documentation>
+                <xhtml:xhtml> Feedback and telemetry. Command and position are separate.</xhtml:xhtml>
+              </documentation>
+            </variable>
+            <variable name="xCommandLocked">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xCommandAccepted">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xCommandRejected">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xMoving">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="rVoltage_kV">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="20.0" />
+              </initialValue>
+            </variable>
+            <variable name="rCurrent_A">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="xUSVOnBattery">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xUSVAlarm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="sCommandResult">
+              <type>
+                <string length="80" />
+              </type>
+              <initialValue>
+                <simpleValue value="'No command yet'" />
+              </initialValue>
+            </variable>
+            <variable name="udiHandledCommand">
+              <type>
+                <UDINT />
+              </type>
+              <documentation>
+                <xhtml:xhtml> Internal state, kept separate from the command interface.</xhtml:xhtml>
+              </documentation>
+            </variable>
+            <variable name="xTargetClosed">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="fbTravelTime">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="xNewCommand">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xBadDirection">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xAcceptNow">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xRejectLocal">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xRejectBusy">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xRejectDirection">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xRejectNow">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xNeedTravel">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStartTravel">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xAlreadyThere">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xTravelDone">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xTimerResetQ">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xLoaded">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="rClosedCurrent">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <FBD>
+            <vendorElement localId="10000000000">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml:xhtml>FBD Implementation Attributes</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbd/implementationattributes" handleUnknown="implementation">
+                  <fbdattributes>
+                    <attribute name="BoxInputFlagsSupported" value="true" />
+                  </fbdattributes>
+                </data>
+              </addData>
+            </vendorElement>
+            <comment localId="10000000001" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>01. Local mode locks remote commands</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="10000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xRemoteEnabled</expression>
+            </inVariable>
+            <block localId="10000000003" typeName="NOT">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="10000000002" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="10000000004">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="10000000003" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xCommandLocked</expression>
+            </outVariable>
+            <comment localId="20000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>02. New request</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="20000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>udiCommandNumber</expression>
+            </inVariable>
+            <inVariable localId="20000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>udiHandledCommand</expression>
+            </inVariable>
+            <block localId="20000000003" typeName="NE">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="20000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="20000000002" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="20000000004">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="20000000003" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xNewCommand</expression>
+            </outVariable>
+            <comment localId="30000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>03. Exactly one direction</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="30000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xOpenCommand</expression>
+            </inVariable>
+            <inVariable localId="30000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xCloseCommand</expression>
+            </inVariable>
+            <block localId="30000000003" typeName="EQ">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="30000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="30000000002" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="30000000004">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="30000000003" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xBadDirection</expression>
+            </outVariable>
+            <comment localId="40000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>04. Permission before state changes</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="40000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xNewCommand</expression>
+            </inVariable>
+            <inVariable localId="40000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xRemoteEnabled</expression>
+            </inVariable>
+            <inVariable localId="40000000003">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xMoving</expression>
+            </inVariable>
+            <block localId="40000000004" typeName="NOT">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="40000000003" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <inVariable localId="40000000005">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xBadDirection</expression>
+            </inVariable>
+            <block localId="40000000006" typeName="NOT">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="40000000005" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <block localId="40000000007" typeName="AND">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="40000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="40000000002" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="40000000004" formalParameter="Out1" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In4">
+                  <connectionPointIn>
+                    <connection refLocalId="40000000006" formalParameter="Out1" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="40000000008">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="40000000007" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xAcceptNow</expression>
+            </outVariable>
+            <comment localId="50000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>05. Reject local</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="50000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xNewCommand</expression>
+            </inVariable>
+            <inVariable localId="50000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xCommandLocked</expression>
+            </inVariable>
+            <block localId="50000000003" typeName="AND">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="50000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="50000000002" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="50000000004">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="50000000003" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xRejectLocal</expression>
+            </outVariable>
+            <comment localId="60000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>06. Reject busy</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="60000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xNewCommand</expression>
+            </inVariable>
+            <inVariable localId="60000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xCommandLocked</expression>
+            </inVariable>
+            <block localId="60000000003" typeName="NOT">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="60000000002" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <inVariable localId="60000000004">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xMoving</expression>
+            </inVariable>
+            <block localId="60000000005" typeName="AND">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="60000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="60000000003" formalParameter="Out1" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="60000000004" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="60000000006">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="60000000005" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xRejectBusy</expression>
+            </outVariable>
+            <comment localId="70000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>07. Reject direction</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="70000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xNewCommand</expression>
+            </inVariable>
+            <inVariable localId="70000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xCommandLocked</expression>
+            </inVariable>
+            <block localId="70000000003" typeName="NOT">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="70000000002" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <inVariable localId="70000000004">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xMoving</expression>
+            </inVariable>
+            <block localId="70000000005" typeName="NOT">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="70000000004" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <inVariable localId="70000000006">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xBadDirection</expression>
+            </inVariable>
+            <block localId="70000000007" typeName="AND">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="70000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="70000000003" formalParameter="Out1" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="70000000005" formalParameter="Out1" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In4">
+                  <connectionPointIn>
+                    <connection refLocalId="70000000006" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="70000000008">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="70000000007" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xRejectDirection</expression>
+            </outVariable>
+            <comment localId="80000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>08. Rejection pulse</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="80000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xRejectLocal</expression>
+            </inVariable>
+            <inVariable localId="80000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xRejectBusy</expression>
+            </inVariable>
+            <inVariable localId="80000000003">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xRejectDirection</expression>
+            </inVariable>
+            <block localId="80000000004" typeName="OR">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="80000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="80000000002" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="80000000003" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="80000000005">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="80000000004" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xRejectNow</expression>
+            </outVariable>
+            <comment localId="90000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>09. Store acceptance</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="90000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xNewCommand</expression>
+            </inVariable>
+            <inVariable localId="90000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xCommandAccepted</expression>
+            </inVariable>
+            <inVariable localId="90000000003">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xAcceptNow</expression>
+            </inVariable>
+            <block localId="90000000004" typeName="SEL">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="90000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="90000000002" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="90000000003" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="90000000005">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="90000000004" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xCommandAccepted</expression>
+            </outVariable>
+            <comment localId="100000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>10. Store rejection</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="100000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xNewCommand</expression>
+            </inVariable>
+            <inVariable localId="100000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xCommandRejected</expression>
+            </inVariable>
+            <inVariable localId="100000000003">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xRejectNow</expression>
+            </inVariable>
+            <block localId="100000000004" typeName="SEL">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="100000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="100000000002" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="100000000003" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="100000000005">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="100000000004" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xCommandRejected</expression>
+            </outVariable>
+            <comment localId="110000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>11. Remember handled request</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="110000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xNewCommand</expression>
+            </inVariable>
+            <inVariable localId="110000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>udiHandledCommand</expression>
+            </inVariable>
+            <inVariable localId="110000000003">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>udiCommandNumber</expression>
+            </inVariable>
+            <block localId="110000000004" typeName="SEL">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="110000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="110000000002" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="110000000003" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="110000000005">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="110000000004" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>udiHandledCommand</expression>
+            </outVariable>
+            <comment localId="120000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>12. Store allowed target</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="120000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xAcceptNow</expression>
+            </inVariable>
+            <inVariable localId="120000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xTargetClosed</expression>
+            </inVariable>
+            <inVariable localId="120000000003">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xCloseCommand</expression>
+            </inVariable>
+            <block localId="120000000004" typeName="SEL">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="120000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="120000000002" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="120000000003" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="120000000005">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="120000000004" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xTargetClosed</expression>
+            </outVariable>
+            <comment localId="130000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>13. Compare target and position</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="130000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xTargetClosed</expression>
+            </inVariable>
+            <inVariable localId="130000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xBreakerClosed</expression>
+            </inVariable>
+            <block localId="130000000003" typeName="NE">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="130000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="130000000002" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="130000000004">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="130000000003" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xNeedTravel</expression>
+            </outVariable>
+            <comment localId="140000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>14. Request movement</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="140000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xAcceptNow</expression>
+            </inVariable>
+            <inVariable localId="140000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xNeedTravel</expression>
+            </inVariable>
+            <block localId="140000000003" typeName="AND">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="140000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="140000000002" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="140000000004">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="140000000003" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xStartTravel</expression>
+            </outVariable>
+            <comment localId="150000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>15. Hold movement</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="150000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xMoving</expression>
+            </inVariable>
+            <inVariable localId="150000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xStartTravel</expression>
+            </inVariable>
+            <block localId="150000000003" typeName="OR">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="150000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="150000000002" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="150000000004">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="150000000003" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xMoving</expression>
+            </outVariable>
+            <comment localId="160000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>16. Local rejection text</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="160000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xRejectLocal</expression>
+            </inVariable>
+            <inVariable localId="160000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>sCommandResult</expression>
+            </inVariable>
+            <inVariable localId="160000000003">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>'Rejected: local mode'</expression>
+            </inVariable>
+            <block localId="160000000004" typeName="SEL">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="160000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="160000000002" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="160000000003" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="160000000005">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="160000000004" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>sCommandResult</expression>
+            </outVariable>
+            <comment localId="170000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>17. Busy rejection text</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="170000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xRejectBusy</expression>
+            </inVariable>
+            <inVariable localId="170000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>sCommandResult</expression>
+            </inVariable>
+            <inVariable localId="170000000003">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>'Rejected: breaker moving'</expression>
+            </inVariable>
+            <block localId="170000000004" typeName="SEL">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="170000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="170000000002" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="170000000003" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="170000000005">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="170000000004" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>sCommandResult</expression>
+            </outVariable>
+            <comment localId="180000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>18. Direction rejection text</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="180000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xRejectDirection</expression>
+            </inVariable>
+            <inVariable localId="180000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>sCommandResult</expression>
+            </inVariable>
+            <inVariable localId="180000000003">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>'Rejected: invalid direction'</expression>
+            </inVariable>
+            <block localId="180000000004" typeName="SEL">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="180000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="180000000002" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="180000000003" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="180000000005">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="180000000004" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>sCommandResult</expression>
+            </outVariable>
+            <comment localId="190000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>19. Already at target</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="190000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xAcceptNow</expression>
+            </inVariable>
+            <inVariable localId="190000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xNeedTravel</expression>
+            </inVariable>
+            <block localId="190000000003" typeName="NOT">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="190000000002" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <block localId="190000000004" typeName="AND">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="190000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="190000000003" formalParameter="Out1" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="190000000005">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="190000000004" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xAlreadyThere</expression>
+            </outVariable>
+            <comment localId="200000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>20. Already-there text</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="200000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xAlreadyThere</expression>
+            </inVariable>
+            <inVariable localId="200000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>sCommandResult</expression>
+            </inVariable>
+            <inVariable localId="200000000003">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>'Accepted: already at target'</expression>
+            </inVariable>
+            <block localId="200000000004" typeName="SEL">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="200000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="200000000002" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="200000000003" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="200000000005">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="200000000004" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>sCommandResult</expression>
+            </outVariable>
+            <comment localId="210000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>21. Movement text</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="210000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xStartTravel</expression>
+            </inVariable>
+            <inVariable localId="210000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>sCommandResult</expression>
+            </inVariable>
+            <inVariable localId="210000000003">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>'Accepted: breaker moving'</expression>
+            </inVariable>
+            <block localId="210000000004" typeName="SEL">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="210000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="210000000002" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="210000000003" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="210000000005">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="210000000004" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>sCommandResult</expression>
+            </outVariable>
+            <comment localId="220000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>22. Simulated travel time</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="220000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xMoving</expression>
+            </inVariable>
+            <inVariable localId="220000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>T#500ms</expression>
+            </inVariable>
+            <block localId="220000000003" typeName="TON" instanceName="fbTravelTime">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="IN">
+                  <connectionPointIn>
+                    <connection refLocalId="220000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="PT">
+                  <connectionPointIn>
+                    <connection refLocalId="220000000002" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Q">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>functionblock</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="220000000004">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="220000000003" formalParameter="Q" />
+              </connectionPointIn>
+              <expression>xTravelDone</expression>
+            </outVariable>
+            <comment localId="230000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>23. Position feedback after delay</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="230000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xTravelDone</expression>
+            </inVariable>
+            <inVariable localId="230000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xBreakerClosed</expression>
+            </inVariable>
+            <inVariable localId="230000000003">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xTargetClosed</expression>
+            </inVariable>
+            <block localId="230000000004" typeName="SEL">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="230000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="230000000002" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="230000000003" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="230000000005">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="230000000004" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xBreakerClosed</expression>
+            </outVariable>
+            <comment localId="240000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>24. End movement</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="240000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xMoving</expression>
+            </inVariable>
+            <inVariable localId="240000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xTravelDone</expression>
+            </inVariable>
+            <block localId="240000000003" typeName="NOT">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="240000000002" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <block localId="240000000004" typeName="AND">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="240000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="240000000003" formalParameter="Out1" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="240000000005">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="240000000004" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xMoving</expression>
+            </outVariable>
+            <comment localId="250000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>25. Feedback text</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="250000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xTravelDone</expression>
+            </inVariable>
+            <inVariable localId="250000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>sCommandResult</expression>
+            </inVariable>
+            <inVariable localId="250000000003">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>'Feedback: target position reached'</expression>
+            </inVariable>
+            <block localId="250000000004" typeName="SEL">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="250000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="250000000002" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="250000000003" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="250000000005">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="250000000004" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>sCommandResult</expression>
+            </outVariable>
+            <comment localId="260000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>26. Same-scan timer reset</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="260000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xMoving</expression>
+            </inVariable>
+            <inVariable localId="260000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>T#500ms</expression>
+            </inVariable>
+            <block localId="260000000003" typeName="TON" instanceName="fbTravelTime">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="IN">
+                  <connectionPointIn>
+                    <connection refLocalId="260000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="PT">
+                  <connectionPointIn>
+                    <connection refLocalId="260000000002" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Q">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>functionblock</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="260000000004">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="260000000003" formalParameter="Q" />
+              </connectionPointIn>
+              <expression>xTimerResetQ</expression>
+            </outVariable>
+            <comment localId="270000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>27. Closed high-load feeder</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="270000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xBreakerClosed</expression>
+            </inVariable>
+            <inVariable localId="270000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xHighLoad</expression>
+            </inVariable>
+            <block localId="270000000003" typeName="AND">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="270000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="270000000002" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="270000000004">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="270000000003" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xLoaded</expression>
+            </outVariable>
+            <comment localId="280000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>28. Busbar voltage</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="280000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xLoaded</expression>
+            </inVariable>
+            <inVariable localId="280000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>REAL#20.0</expression>
+            </inVariable>
+            <inVariable localId="280000000003">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>REAL#19.8</expression>
+            </inVariable>
+            <block localId="280000000004" typeName="SEL">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="280000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="280000000002" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="280000000003" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="280000000005">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="280000000004" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>rVoltage_kV</expression>
+            </outVariable>
+            <comment localId="290000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>29. Closed current</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="290000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xHighLoad</expression>
+            </inVariable>
+            <inVariable localId="290000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>REAL#65.0</expression>
+            </inVariable>
+            <inVariable localId="290000000003">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>REAL#110.0</expression>
+            </inVariable>
+            <block localId="290000000004" typeName="SEL">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="290000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="290000000002" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="290000000003" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="290000000005">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="290000000004" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>rClosedCurrent</expression>
+            </outVariable>
+            <comment localId="300000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>30. Feeder current</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="300000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xBreakerClosed</expression>
+            </inVariable>
+            <inVariable localId="300000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>REAL#0.0</expression>
+            </inVariable>
+            <inVariable localId="300000000003">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>rClosedCurrent</expression>
+            </inVariable>
+            <block localId="300000000004" typeName="SEL">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="300000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="300000000002" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In3">
+                  <connectionPointIn>
+                    <connection refLocalId="300000000003" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="300000000005">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="300000000004" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>rCurrent_A</expression>
+            </outVariable>
+            <comment localId="310000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>31. UPS on battery</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="310000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xMainsAvailable</expression>
+            </inVariable>
+            <block localId="310000000002" typeName="NOT">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="310000000001" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="310000000003">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="310000000002" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xUSVOnBattery</expression>
+            </outVariable>
+            <comment localId="320000000000" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml:xhtml>32. UPS combined alarm</xhtml:xhtml>
+              </content>
+            </comment>
+            <inVariable localId="320000000001">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xUSVOnBattery</expression>
+            </inVariable>
+            <inVariable localId="320000000002">
+              <position x="0" y="0" />
+              <connectionPointOut />
+              <expression>xBatteryLow</expression>
+            </inVariable>
+            <block localId="320000000003" typeName="OR">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="In1">
+                  <connectionPointIn>
+                    <connection refLocalId="320000000001" />
+                  </connectionPointIn>
+                </variable>
+                <variable formalParameter="In2">
+                  <connectionPointIn>
+                    <connection refLocalId="320000000002" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Out1">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType>operator</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes />
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes />
+                </data>
+              </addData>
+            </block>
+            <outVariable localId="320000000004">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="320000000003" formalParameter="Out1" />
+              </connectionPointIn>
+              <expression>xUSVAlarm</expression>
+            </outVariable>
+          </FBD>
+        </body>
+        <addData />
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+</project>
