@@ -4,16 +4,17 @@
 
 [![Tests](https://github.com/aayushmotwani-dev/Fernblick-IEC104/actions/workflows/test.yml/badge.svg)](https://github.com/aayushmotwani-dev/Fernblick-IEC104/actions/workflows/test.yml)
 
-Dieses Repository enthält zwei persönliche Projekte. Ich habe sie gemacht, um die Fernwirktechnik besser zu verstehen und um zu zeigen, was ich in diesem Bereich kann.
+Ich habe diese beiden Projekte privat gebaut, um die Fernwirktechnik besser zu verstehen und um zu zeigen, was ich in diesem Bereich kann.
 
-1. **Python:** Eine simulierte Unterstation und eine Leitstelle tauschen echte IEC-104-Telegramme aus. Bedient wird die Leitstelle im Browser, auf Deutsch oder Englisch.
-2. **CODESYS:** Ein SPS-Programm in Funktionsbausteinsprache (FUP) steuert einen simulierten Leistungsschalter.
+Im ersten Projekt steuert eine Leitstelle eine simulierte Unterstation über IEC 60870-5-104. Es ist in Python geschrieben und wird im Browser bedient, auf Deutsch oder Englisch. Das zweite Projekt ist ein CODESYS-Programm in Funktionsbausteinsprache (FUP), das einen Leistungsschalter steuert. Die Projekte sind nicht miteinander verbunden. Anlage und Messwerte sind in beiden simuliert.
 
-Die beiden Projekte sind nicht miteinander verbunden. Alle Anlagen sind simuliert, und die Messwerte sind gewählte Beispielwerte.
+**[Online ausprobieren](https://aayushmotwani-dev.github.io/Fernblick-IEC104/)** (ohne Installation und Anmeldung)
+
+In der Online-Version laufen Station und Leitstelle nur im Browser. Die Telegramme sind gleich aufgebaut wie in der Python-Version, gehen aber nicht über ein Netzwerk. Für die echte IEC-104-Verbindung muss man die Python-Version [herunterladen und starten](#starten).
 
 ![Leitstelle mit Messwerten, Schaltbild und simulierten Eingängen der Station](docs/bedienung.png)
 
-## Projekt 1: Unterstation und Leitstelle in Python
+## Unterstation und Leitstelle in Python
 
 ```mermaid
 flowchart LR
@@ -23,10 +24,10 @@ flowchart LR
 ```
 
 - Nach jedem Verbindungsaufbau fragt die Leitstelle mit einer Generalabfrage alle Werte ab. Danach meldet die Station Änderungen von selbst.
-- Ein Schaltbefehl gilt erst als ausgeführt, wenn die Station die neue Stellung zurückmeldet. Der simulierte Schalter braucht dafür 0,5 Sekunden.
+- Ein Schaltbefehl gilt als ausgeführt, sobald die Station die neue Stellung zurückmeldet. Der simulierte Schalter braucht dafür 0,5 Sekunden.
 - Die Station prüft die Verriegelung selbst. Bei Vor-Ort-Betrieb lehnt sie alle Fernbefehle ab, bei Wartungssperre nur das Einschalten.
 - Bricht die Verbindung ab, werden die alten Werte gekennzeichnet und Befehle gesperrt. Unklare Befehle werden nicht automatisch wiederholt.
-- Auf Wunsch zeigt das Protokoll die einzelnen Telegramme als Hex-Werte.
+- Mit **Telegrammdetails** zeigt das Protokoll jedes Telegramm als Hex-Werte.
 
 ![Protokoll mit einem abgelehnten Befehl und den IEC-104-Telegrammen](docs/protokoll.png)
 
@@ -69,9 +70,9 @@ Stationsadresse (CA): 1
 | 2102 | USV-Batterie schwach | M_SP_NA_1 |
 | 3001 | Schaltbefehl | C_DC_NA_1 |
 
-## Projekt 2: Stationslogik in CODESYS
+## Stationslogik in CODESYS
 
-Das Programm `PLC_PRG` besteht aus 32 FUP-Netzwerken. Es prüft einen Schaltbefehl, simuliert mit einem TON-Baustein die Laufzeit des Schalters und meldet danach die Stellung zurück. Dazu kommen Messwerte und USV-Alarme.
+Das Programm `PLC_PRG` besteht aus 32 FUP-Netzwerken. Es prüft einen Schaltbefehl, simuliert mit einem TON-Baustein die Laufzeit des Schalters und meldet danach die Stellung zurück. Es berechnet auch die Messwerte und die USV-Alarme.
 
 Abgelehnt wird ein Befehl im Vor-Ort-Betrieb, während der Schalter noch läuft oder wenn die Richtung nicht eindeutig ist. Eine Wartungssperre wie im Python-Projekt gibt es hier nicht.
 
@@ -92,7 +93,7 @@ cd python
 python -m unittest
 ```
 
-Die 14 Tests prüfen das Stationsmodell, die Fehlerbehandlung und den Start. Der größte Test startet beide Programme und prüft Befehle, Ablehnungen, Verbindungsabbruch und Generalabfrage über echte IEC-104-Telegramme. Auf GitHub laufen sie bei jedem Push unter Windows und Linux. Die CODESYS-Prüfungen brauchen ein installiertes CODESYS und laufen deshalb nur lokal.
+Die 14 Tests prüfen das Stationsmodell, die Fehlerbehandlung und den Start. Der größte Test startet beide Programme und prüft Befehle, Ablehnungen, Verbindungsabbruch und Generalabfrage über echte IEC-104-Telegramme. Fünf weitere Tests (`npm test` in `python/dashboard`) vergleichen die Online-Version mit Telegrammen, die ich mit der Python-Version aufgezeichnet habe. Auf GitHub laufen alle diese Tests bei jedem Push, die Python-Tests unter Windows und Linux. Die CODESYS-Prüfungen brauchen ein installiertes CODESYS und laufen deshalb nur lokal.
 
 ## Aufbau
 
@@ -103,10 +104,11 @@ Die 14 Tests prüfen das Stationsmodell, die Fehlerbehandlung und den Start. Der
 | `rtu.py` | Unterstation als IEC-104-Server |
 | `master.py` | Leitstelle als IEC-104-Client mit Web-API |
 | `dashboard/` | Oberfläche in React. Nach Änderungen dort `npm ci` und `npm run build` ausführen. |
+| `dashboard/online.js` | Station und Leitstelle für die Online-Version |
 
 ## Grenzen
 
-- Das ist ein Lernprojekt und nicht für echte Anlagen gedacht.
+- Für echte Anlagen ist das Projekt nicht gedacht.
 - Die Verbindung läuft nur lokal und ohne Verschlüsselung. IEC 62351 ist nicht umgesetzt.
 - Das CODESYS-Projekt wurde nur in der Simulation getestet, nicht auf einer echten SPS. Es spricht kein IEC-104.
 

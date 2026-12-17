@@ -7,3 +7,4 @@ runtime/
 *.bootinfo*
 *.compileinfo
 .env*
+online-dist/

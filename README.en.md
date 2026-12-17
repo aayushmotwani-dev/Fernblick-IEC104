@@ -4,16 +4,17 @@
 
 [![Tests](https://github.com/aayushmotwani-dev/Fernblick-IEC104/actions/workflows/test.yml/badge.svg)](https://github.com/aayushmotwani-dev/Fernblick-IEC104/actions/workflows/test.yml)
 
-This repository contains two personal projects. I made them to understand telecontrol better and to show my skills in this field.
+I built these two projects in my own time to understand telecontrol better and to show what I can do in this field.
 
-1. **Python:** A simulated substation and a control centre exchange real IEC-104 telegrams. You operate the control centre in the browser, in German or English.
-2. **CODESYS:** A PLC program written as a function block diagram (FBD) controls a simulated circuit breaker.
+In the first project a control centre operates a simulated substation over IEC 60870-5-104. It is written in Python and used in the browser, in German or English. The second project is a CODESYS program in function block diagram (FBD) that controls a circuit breaker. The projects are not connected to each other. The equipment and the measurements are simulated in both.
 
-The two projects are not connected to each other. All equipment is simulated, and the measurements are chosen example values.
+**[Try it online](https://aayushmotwani-dev.github.io/Fernblick-IEC104/)** (no installation or sign-in). It starts in German. Select **EN** at the top.
+
+In the online version the station and the control centre only run in the browser. The telegrams are built the same way as in the Python version but do not go over a network. For the real IEC-104 connection you have to [download and start](#start) the Python version.
 
 ![Control centre with measurements, single-line diagram and simulated station inputs](docs/control.png)
 
-## Project 1: substation and control centre in Python
+## Substation and control centre in Python
 
 ```mermaid
 flowchart LR
@@ -23,10 +24,10 @@ flowchart LR
 ```
 
 - After every connection, the control centre requests all values with a general interrogation. From then on the station reports changes on its own.
-- A switching command only counts as done once the station reports the new position. The simulated breaker takes 0.5 seconds.
+- A switching command counts as done as soon as the station reports the new position. The simulated breaker takes 0.5 seconds.
 - The station checks the interlock itself. In local mode it rejects all remote commands. The maintenance interlock only blocks closing.
 - If the connection drops, the old values are marked and commands are blocked. Commands with an unclear result are not repeated automatically.
-- The log can show each telegram as hex values.
+- With **Telegram details** the log shows every telegram as hex values.
 
 ![Log with a rejected command and the IEC-104 telegrams](docs/log.png)
 
@@ -69,9 +70,9 @@ Station address (CA): 1
 | 2102 | UPS battery low | M_SP_NA_1 |
 | 3001 | Switching command | C_DC_NA_1 |
 
-## Project 2: station logic in CODESYS
+## Station logic in CODESYS
 
-The program `PLC_PRG` has 32 FBD networks. It checks a switching command, simulates the travel time of the breaker with a TON block and then reports the position. It also produces measurements and UPS alarms.
+The program `PLC_PRG` has 32 FBD networks. It checks a switching command, simulates the travel time of the breaker with a TON block and then reports the position. It also calculates the measurements and the UPS alarms.
 
 A command is rejected in local mode, while the breaker is still moving, or if the direction is not clear. Unlike the Python project, it has no maintenance interlock.
 
@@ -92,7 +93,7 @@ cd python
 python -m unittest
 ```
 
-The 14 tests check the station model, the error handling and the launcher. The largest one starts both programs and checks commands, rejections, a lost connection and the general interrogation with real IEC-104 telegrams. On GitHub they run on Windows and Linux with every push. The CODESYS checks need an installed CODESYS, so they only run locally.
+The 14 tests check the station model, the error handling and the launcher. The largest one starts both programs and checks commands, rejections, a lost connection and the general interrogation with real IEC-104 telegrams. Five more tests (`npm test` in `python/dashboard`) compare the online version with telegrams I recorded from the Python version. On GitHub all of these tests run with every push, the Python tests on Windows and Linux. The CODESYS checks need an installed CODESYS, so they only run locally.
 
 ## Structure
 
@@ -103,10 +104,11 @@ The 14 tests check the station model, the error handling and the launcher. The l
 | `rtu.py` | Substation as an IEC-104 server |
 | `master.py` | Control centre as an IEC-104 client with a web API |
 | `dashboard/` | React interface. After changes, run `npm ci` and `npm run build` there. |
+| `dashboard/online.js` | Station and control centre for the online version |
 
 ## Limits
 
-- This is a learning project and not meant for real equipment.
+- The project is not meant for real equipment.
 - The connection is local only and not encrypted. IEC 62351 is not implemented.
 - The CODESYS project was only tested in the simulation, not on a real PLC. It does not speak IEC-104.
 
