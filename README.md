@@ -1,10 +1,10 @@
-# Fernblick: Fernwirktechnik mit IEC 60870-5-104 und CODESYS
+# Fernblick — Fernwirktechnik mit IEC 60870-5-104 und CODESYS
 
 **Deutsch** | [English](README.en.md)
 
 [![Tests](https://github.com/aayushmotwani-dev/Fernblick-IEC104/actions/workflows/test.yml/badge.svg)](https://github.com/aayushmotwani-dev/Fernblick-IEC104/actions/workflows/test.yml)
 
-Ich habe diese beiden Projekte privat gebaut, um die Fernwirktechnik besser zu verstehen und um zu zeigen, was ich in diesem Bereich kann.
+Ein gesendeter Schaltbefehl sagt mir noch nicht, wie der Schalter tatsächlich steht. Deshalb gilt der Befehl in Fernblick erst dann als ausgeführt, wenn die Unterstation die neue Stellung zurückmeldet.
 
 Im ersten Projekt steuert eine Leitstelle eine simulierte Unterstation über IEC 60870-5-104. Es ist in Python geschrieben und wird im Browser bedient, auf Deutsch oder Englisch. Das zweite Projekt ist ein CODESYS-Programm in Funktionsbausteinsprache (FUP), das einen Leistungsschalter steuert. Die Projekte sind nicht miteinander verbunden. Anlage und Messwerte sind in beiden simuliert.
 
@@ -117,3 +117,7 @@ Die 14 Tests prüfen das Stationsmodell, die Fehlerbehandlung und den Start. Der
 [GPL-3.0](LICENSE), weil die verwendete Bibliothek [c104](https://github.com/Fraunhofer-FIT-DIEN/iec104-python) unter dieser Lizenz steht. Hinweise zu React stehen in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Aayush Motwani · [Portfolio](https://aayushmotwani.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/aayush-motwani-668996103/)
+
+---
+
+[Aayush Motwani](https://github.com/aayushmotwani-dev) · [Projektportfolio](https://aayushmotwani.vercel.app/)
